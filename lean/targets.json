@@ -24,6 +24,30 @@
           "value": "该猜想询问阿基米德类是否满足一个针对该子类的下界，且严格低于全体二元 copula 的上边界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is assigned to the nonnegative cubic branch. The boundary function uses its explicit value at negative one. Other adjacent branches have a common value at their shared endpoint. The generator may become zero at a finite argument.",
+        "correspondence": {
+          "conclusion": "The lower bound is the sum of the stated cubic pieces on their indicated intervals. The upper bound is the negative of the paper’s boundary function at the negative of Kendall’s tau, with a strict comparison.",
+          "correspondence": "The marginal equalities give full mass to the unit square and identify its distribution function with the Lean closed lower-rectangle formula there. The selected natural branch index for the boundary lies in the interval specified in the paper.",
+          "definitions": "Equations one and two define the rank correlations using the copula law. Section Two specifies its associated measure. Equations eighteen and nineteen give the piecewise function for the reflected upper boundary.",
+          "hypotheses": "The real plane measure is a probability law with two uniform marginals. The Archimedean restriction uses one continuous, convex, nonincreasing inverse generator satisfying the normalization, limiting value and addition identity on nonnegative real arguments.",
+          "reviewer": "site-review-x9oPOkMWi8-hp_XpE-LGBnMfnxIwMhxzgMXiOvsNrUk",
+          "scope": "The target registers the entire original conjecture, including both bounds and the original comparison signs. The universal region theorem and the approximation reported after C three concern related claims.",
+          "source_statement": "Conjecture C three on printed page eighteen quantifies over bivariate Archimedean copulas and asserts both a weak lower inequality and a strict upper inequality, using the two rank correlations of the same copula."
+        },
+        "dependencies": "The target imports Mathlib for measures, pushforwards, integration, convexity, limits and real powers. All copula-specific expressions appear explicitly in the target.",
+        "domains": "The law lives on the real plane with mass supported on the unit square. The generator is restricted to the nonnegative reals and takes values in the unit interval there. Kendall’s tau and the reflected boundary argument both lie in the closed unit range from negative one to one.",
+        "evidence": {
+          "audit_sha256": "9c2e0aed9add8ac6c5b72455f2d5788102b83b517bf197370bc7e02787a84cff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a5b246a339ad68a479e4f3f143f6652c727b5721449d5b7ec85f4da78274203"
+        },
+        "nonvacuity": "The independence copula with its exponential inverse generator satisfies the measure and generator assumptions. The formulation also includes singular laws with uniform marginals.",
+        "preparer": "site-publication-2d4631653417d6703f3456691e5401658e06777d",
+        "reviewer": "site-review-x9oPOkMWi8-hp_XpE-LGBnMfnxIwMhxzgMXiOvsNrUk",
+        "source_sha256": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b",
+        "target_digest": "e8344113317697ad37340a5f579a38b2dbce8de050280cd8f302554c458800e1"
+      },
       "source": {
         "authors": [
           "Manuela Schreyer",
@@ -36,7 +60,7 @@
         "revision": "2d4631653417d6703f3456691e5401658e06777d",
         "sha256": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e8344113317697ad37340a5f579a38b2dbce8de050280cd8f302554c458800e1"
     }
   }
