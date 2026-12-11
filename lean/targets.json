@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190202-0A60-ArchimedeanCopulaRankCorrelationBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a bivariate copula $A$, write $\\mu_A$ for its probability measure on the unit square. Define Kendall’s tau and Spearman’s rho by\n\n$$\n\\tau(A)=4\\int_{[0,1]^2} A(u,v)\\,d\\mu_A(u,v)-1,\n\\qquad\n\\rho(A)=12\\int_{[0,1]^2} uv\\,d\\mu_A(u,v)-3.\n$$\n\nThe conjecture asserts that every bivariate Archimedean copula $A$ satisfies\n\n$$\nL_{\\mathrm{ar}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)<-\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\nHere the lower bound is given by\n\n$$\nL_{\\mathrm{ar}}(t)=\n\\frac{7t-2t^3}{5}\\mathbf{1}_{[0,1]}(t)\n+\\frac{31t-11t^3}{20}\\mathbf{1}_{[-1,0)}(t).\n$$\n\nwhere $\\mathbf{1}_S$ denotes the indicator of $S$. The function $\\Phi$ on $[-1,1]$ is given by\n\n$$\n\\begin{aligned}\n\\Phi(-1)&=-1,\\\\\n\\Phi(x)&=\\Phi_n(x)\n\\quad\\text{if }n\\in\\mathbb Z,\\ n\\ge 2,\\quad\n\\frac{2-n}{n}\\le x\\le\\frac{2-(n-1)}{n-1},\\\\\n\\Phi_n(x)&=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3x}{n}\n-\\frac{n-2}{\\sqrt{2}\\,n^2\\sqrt{n-1}}(n-2+nx)^{3/2}.\n\\end{aligned}\n$$\n\nThe adjacent formulas agree at shared endpoints.",
+          "title": "Schreyer, Paulin and Trutschnig’s conjecture on rank correlation bounds for Archimedean copulas",
+          "value": "It asks whether the Archimedean class obeys a subclass-specific lower bound and stays strictly below the upper boundary for all bivariate copulas."
+        },
+        "zh": {
+          "statement": "给定二元 copula $A$，记 $\\mu_A$ 为它在单位正方形上的概率测度。Kendall 秩相关系数和 Spearman 秩相关系数定义如下。\n\n$$\n\\tau(A)=4\\int_{[0,1]^2} A(u,v)\\,d\\mu_A(u,v)-1,\n\\qquad\n\\rho(A)=12\\int_{[0,1]^2} uv\\,d\\mu_A(u,v)-3.\n$$\n\n原作者猜想，每个二元阿基米德 copula $A$ 都满足以下不等式。\n\n$$\nL_{\\mathrm{ar}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)<-\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\n其中下界函数定义如下。\n\n$$\nL_{\\mathrm{ar}}(t)=\n\\frac{7t-2t^3}{5}\\mathbf{1}_{[0,1]}(t)\n+\\frac{31t-11t^3}{20}\\mathbf{1}_{[-1,0)}(t).\n$$\n\n$\\mathbf{1}_S$ 表示集合 $S$ 的示性函数。定义在 $[-1,1]$ 上的函数 $\\Phi$ 如下。\n\n$$\n\\begin{aligned}\n\\Phi(-1)&=-1,\\\\\n\\Phi(x)&=\\Phi_n(x)\n\\quad\\text{if }n\\in\\mathbb Z,\\ n\\ge 2,\\quad\n\\frac{2-n}{n}\\le x\\le\\frac{2-(n-1)}{n-1},\\\\\n\\Phi_n(x)&=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3x}{n}\n-\\frac{n-2}{\\sqrt{2}\\,n^2\\sqrt{n-1}}(n-2+nx)^{3/2}.\n\\end{aligned}\n$$\n\n相邻两段在公共端点处的取值一致。",
+          "title": "Schreyer、Paulin 与 Trutschnig 的阿基米德 copula 秩相关界猜想",
+          "value": "该猜想询问阿基米德类是否满足一个针对该子类的下界，且严格低于全体二元 copula 的上边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuela Schreyer",
+          "Roland Paulin",
+          "Wolfgang Trutschnig"
+        ],
+        "locator": "Section Six, printed page eighteen, conjecture C three.",
+        "path": "README.md",
+        "prior_credit": "The cited authors proposed both inequalities and proved the exact region for the full class of bivariate copulas in the same paper.",
+        "revision": "2d4631653417d6703f3456691e5401658e06777d",
+        "sha256": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b"
+      },
+      "state": "preparing",
+      "target_digest": "e8344113317697ad37340a5f579a38b2dbce8de050280cd8f302554c458800e1"
+    }
+  }
 }
