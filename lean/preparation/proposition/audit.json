@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Closed rays give the correct values at both coordinate endpoints. Uniform marginals give zero mass to each coordinate singleton.",
+      "clause": "copula-law",
+      "conclusion": "On the unit square the lower-ray rectangle and the rectangle starting at zero have equal mass, so the Lean distribution function is the original copula there.",
+      "definitions": "Restricted Lebesgue measure is the unit interval uniform law. Lean reads its joint distribution function from the product of two closed lower rays.",
+      "dependencies": "The measure restriction, pushforward, rectangle measure and conversion to a real value use Mathlib. The law has finite mass.",
+      "hypotheses": "The probability premise and both pushforward equalities refer to the same measure. The two equalities place full mass on the unit square.",
+      "nonvacuity": "The product of the two uniform laws is a probability measure with uniform coordinate pushforwards.",
+      "quantifiers": "The target ranges over every Borel measure on the real plane and uses it only when it is a probability law with the required marginal equalities.",
+      "scope_and_credit": "Section Two on printed pages three and four gives the associated doubly stochastic law for the bivariate copulas used by the three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero attained at a finite argument persists by monotonicity and nonnegativity. When zero is only a limit, the copula still vanishes with either coordinate zero.",
+      "clause": "archimedean-generator",
+      "conclusion": "The addition identity recovers the usual bivariate Archimedean representation on the generator range, which covers all positive values through one by continuity and the limiting value.",
+      "definitions": "The generator is continuous, convex and nonincreasing on the nonnegative half line. It starts at one, takes values in the unit interval and tends to zero at infinity.",
+      "dependencies": "ContinuousOn, ConvexOn, AntitoneOn and Tendsto state the analytic premises directly. The rectangle distribution function supplies the left side of the addition identity.",
+      "hypotheses": "The identity concerns the same copula law as the marginal assumptions. Extending the generator to the real line only supplies a Lean domain for its restrictions and its limit.",
+      "nonvacuity": "The inverse generator given by the exponential of the negative argument yields the product copula and satisfies these assumptions.",
+      "quantifiers": "A single inverse generator exists for the law, and the addition identity holds for every pair of nonnegative real arguments.",
+      "scope_and_credit": "Conjecture C three names the Archimedean class. The frozen manuscript spells out the standard bivariate inverse-generator definition, and the paper imposes no strictness restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Uniform coordinate distributions are atomless, while the joint measure may be supported on a curve. The integral definitions admit such dependence and the extreme rank values.",
+      "clause": "rank-correlations",
+      "conclusion": "The real-plane integrals are the paper’s integrals on the unit square. Both quantities refer to the same copula, including when its law is singular.",
+      "definitions": "Kendall’s tau is four times the copula-value integral minus one. Spearman’s rho is twelve times the coordinate-product integral minus three.",
+      "dependencies": "Mathlib integration is with respect to the joint measure. The rectangle distribution function and coordinate product are the two integrands.",
+      "hypotheses": "The unit square has full mass under the marginal assumptions. Both integrands are bounded there, so their expectations use the entire probability measure.",
+      "nonvacuity": "For independent uniform coordinates both expressions are defined and give zero, as expected for independence.",
+      "quantifiers": "Both rank correlations are defined for every law satisfying the premises, with integration taken using that same single law.",
+      "scope_and_credit": "The explicit normalizations and integrals appear as equations one and two in Section One on printed page two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero uses only the nonnegative branch. The endpoint values at negative one and one are negative one and one respectively.",
+      "clause": "archimedean-lower-bound",
+      "conclusion": "The Lean sum of guarded terms implements the two indicators multiplying the paper’s polynomials. The target compares the result below or equal to Spearman’s rho.",
+      "definitions": "The coefficients on the nonnegative branch are seven and negative two, with denominator five. The coefficients on the negative branch are thirty-one and negative eleven, with denominator twenty.",
+      "dependencies": "Lean uses ordered real arithmetic and interval membership for this function, with an explicit decision for each guard.",
+      "hypotheses": "The nonnegative branch is used on the closed interval from zero to one. The negative branch includes negative one and excludes zero.",
+      "nonvacuity": "The two guarded intervals together cover the entire Kendall range, including zero for the independence copula.",
+      "quantifiers": "The polynomial expression is defined pointwise in a real argument and is applied to Kendall’s tau for each eligible law.",
+      "scope_and_credit": "The lower-bound polynomial and both indicator intervals appear on printed page eighteen immediately after the C three inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit negative-one case bypasses the branch formula. At zero and one the selection gives index two, and the square-root denominator is positive for every active branch.",
+      "clause": "piecewise-boundary",
+      "conclusion": "The ceiling index yields the paper’s boundary value. At a shared endpoint both indices give the same value, so the specific selection gives the same function.",
+      "definitions": "The coefficients, real power, two square roots and the endpoint value at negative one agree with equations eighteen and nineteen. The ceiling of two divided by one plus the input picks the index.",
+      "dependencies": "Mathlib provides natural ceiling and its real cast, square roots, and the real three-halves power. The branch formula is declared directly in the target.",
+      "hypotheses": "On the used range above negative one, the denominator in the ceiling calculation is positive. The selected index satisfies both paper interval bounds and makes the power base nonnegative.",
+      "nonvacuity": "The intervals for indices at least two cover every input above negative one through one, and the explicit endpoint completes the domain.",
+      "quantifiers": "The paper allows any integer index at least two whose closed interval contains the input. Lean selects one suitable natural index for each input above negative one in the unit range.",
+      "scope_and_credit": "The authors define the boundary in equations eighteen and nineteen on printed page eight, and give the shared-endpoint identities on printed page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both rank endpoints are in scope. In particular the strict comparison is preserved when the upper boundary equals the actual rank value.",
+      "clause": "two-sided-conclusion",
+      "conclusion": "The Lean conjunction places Spearman’s rho weakly above the lower bound and strictly below the reflected upper boundary, in the exact order of Conjecture C three.",
+      "definitions": "The right side reflects the graph by evaluating the boundary at the negative of Kendall’s tau and negating the value. The left side uses the Archimedean polynomial.",
+      "dependencies": "Both inequalities apply to the two already defined integrals and use only the stated lower and upper functions. No result for another subclass enters the target.",
+      "hypotheses": "The premises retain the entire standard bivariate Archimedean class, including the possibility of a finite cutoff and the endpoints of the rank range.",
+      "nonvacuity": "The product copula meets the premise, so the universal conjecture has genuine instances. Extreme singular members such as the lower Fréchet–Hoeffding copula are eligible as well.",
+      "quantifiers": "Every bivariate law satisfying the probability, marginal and Archimedean premises must satisfy both inequalities at its own pair of rank correlations.",
+      "scope_and_credit": "Schreyer, Paulin and Trutschnig state this conjunction in Section Six. Theorem Five point One concerns the weak boundary for all copulas, and the following approximation is a separate reported result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a5b246a339ad68a479e4f3f143f6652c727b5721449d5b7ec85f4da78274203",
+  "repository": "lean4human/L4H-20261211-190202-0A60-ArchimedeanCopulaRankCorrelationBounds",
+  "reviewer_operation": "site-review-x9oPOkMWi8-hp_XpE-LGBnMfnxIwMhxzgMXiOvsNrUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the entire original conjecture on printed page eighteen, its quantification over the Archimedean class, the probability law from Section Two and rank correlation formulas from equations one and two, and the lower and reflected upper bounds. Equations eighteen and nineteen and the neighboring endpoint identities determine the boundary function used in the target. Both indicators, the special boundary value, the branch choice and the two comparison signs are accounted for. The definition of the named Archimedean class uses the standard bivariate inverse generator, including generators that reach zero at a finite argument.",
+  "source_digest": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b",
+  "target_id": "proposition"
+}
