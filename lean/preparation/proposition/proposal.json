@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both coordinate marginals of $\\mu_A$ are uniform on $[0,1]$, and\n\n$$\nA(u,v)=\\mu_A([0,u]\\times[0,v]),\\qquad u,v\\in[0,1].\n$$",
+      "id": "copula-law",
+      "lean_fragment": "  let uniform : MeasureTheory.Measure ℝ :=\n    (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Icc 0 1)\n  let cdf (μ : MeasureTheory.Measure (ℝ × ℝ)) (u v : ℝ) : ℝ :=\n    (μ (Set.prod (Set.Iic u) (Set.Iic v))).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the standard bivariate definition, $A$ is Archimedean if it has a continuous, convex, nonincreasing inverse generator $\\psi\\colon[0,\\infty)\\to[0,1]$ with $\\psi(0)=1$ and $\\lim_{t\\to\\infty}\\psi(t)=0$, such that\n\n$$\nA(\\psi(s),\\psi(t))=\\psi(s+t)\\qquad\\text{for all }s,t\\ge 0.\n$$\n\nThe definition includes generators that reach zero at a finite argument.",
+      "id": "archimedean-generator",
+      "lean_fragment": "    (∃ ψ : ℝ → ℝ,\n      ContinuousOn ψ (Set.Ici 0) ∧\n      ConvexOn ℝ (Set.Ici 0) ψ ∧\n      AntitoneOn ψ (Set.Ici 0) ∧\n      ψ 0 = 1 ∧\n      (∀ t ∈ Set.Ici 0, ψ t ∈ Set.Icc 0 1) ∧\n      Filter.Tendsto ψ Filter.atTop (nhds (0 : ℝ)) ∧\n      ∀ s ∈ Set.Ici 0, ∀ t ∈ Set.Ici 0,\n        cdf μ (ψ s) (ψ t) = ψ (s + t)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bivariate copula $A$, write $\\mu_A$ for its probability measure on the unit square. Define Kendall’s tau and Spearman’s rho by\n\n$$\n\\tau(A)=4\\int_{[0,1]^2} A(u,v)\\,d\\mu_A(u,v)-1,\n\\qquad\n\\rho(A)=12\\int_{[0,1]^2} uv\\,d\\mu_A(u,v)-3.\n$$",
+      "id": "rank-correlations",
+      "lean_fragment": "    let τ : ℝ := 4 * MeasureTheory.integral μ (fun p => cdf μ p.1 p.2) - 1\n    let ρ : ℝ := 12 * MeasureTheory.integral μ (fun p => p.1 * p.2) - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the lower bound is given by\n\n$$\nL_{\\mathrm{ar}}(t)=\n\\frac{7t-2t^3}{5}\\mathbf{1}_{[0,1]}(t)\n+\\frac{31t-11t^3}{20}\\mathbf{1}_{[-1,0)}(t).\n$$\n\nwhere $\\mathbf{1}_S$ denotes the indicator of $S$. The function $\\Phi$ on $[-1,1]$ is given by",
+      "id": "archimedean-lower-bound",
+      "lean_fragment": "  let lowerBound (t : ℝ) : ℝ :=\n    (@ite ℝ (t ∈ Set.Icc 0 1) (Classical.propDecidable _)\n      ((7 * t - 2 * t ^ 3) / 5) 0) +\n    (@ite ℝ (t ∈ Set.Ico (-1) 0) (Classical.propDecidable _)\n      ((31 * t - 11 * t ^ 3) / 20) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\mathbf{1}_S$ denotes the indicator of $S$. The function $\\Phi$ on $[-1,1]$ is given by\n\n$$\n\\begin{aligned}\n\\Phi(-1)&=-1,\\\\\n\\Phi(x)&=\\Phi_n(x)\n\\quad\\text{if }n\\in\\mathbb Z,\\ n\\ge 2,\\quad\n\\frac{2-n}{n}\\le x\\le\\frac{2-(n-1)}{n-1},\\\\\n\\Phi_n(x)&=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3x}{n}\n-\\frac{n-2}{\\sqrt{2}\\,n^2\\sqrt{n-1}}(n-2+nx)^{3/2}.\n\\end{aligned}\n$$\n\nThe adjacent formulas agree at shared endpoints.",
+      "id": "piecewise-boundary",
+      "lean_fragment": "  let phi (x : ℝ) : ℝ :=\n    let n : ℝ := ((max 2 (Nat.ceil (2 / (1 + x))) : ℕ) : ℝ)\n    @ite ℝ (x = -1) (Classical.propDecidable _) (-1)\n      (-1 - 4 / n ^ 2 + 3 / n + 3 * x / n -\n        (n - 2) * Real.rpow (n - 2 + n * x) (3 / 2) /\n          (Real.sqrt 2 * n ^ 2 * Real.sqrt (n - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that every bivariate Archimedean copula $A$ satisfies\n\n$$\nL_{\\mathrm{ar}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)<-\\Phi\\bigl(-\\tau(A)\\bigr).\n$$",
+      "id": "two-sided-conclusion",
+      "lean_fragment": "      ∀ s ∈ Set.Ici 0, ∀ t ∈ Set.Ici 0,\n        cdf μ (ψ s) (ψ t) = ψ (s + t)) →\n    let τ : ℝ := 4 * MeasureTheory.integral μ (fun p => cdf μ p.1 p.2) - 1\n    let ρ : ℝ := 12 * MeasureTheory.integral μ (fun p => p.1 * p.2) - 3\n    lowerBound τ ≤ ρ ∧ ρ < -(phi (-τ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d4631653417d6703f3456691e5401658e06777d",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives a piecewise cubic lower bound and asks whether every member lies strictly below the reflected upper boundary for all bivariate copulas. The two bounds concern the same copula and the same pair of rank correlations.",
+      "credit": "Manuela Schreyer, Roland Paulin and Wolfgang Trutschnig state Conjecture C three in Section Six on printed page eighteen of the April 2017 arXiv version. The same authors prove the unrestricted region in Section Five and report a boundary approximation for the Archimedean class after the conjecture.",
+      "motivation": "The paper determines the exact joint range of Kendall’s tau and Spearman’s rho for all bivariate copulas. The authors then ask how restricting the dependence law to the Archimedean class changes that range.",
+      "statement": "For a bivariate copula $A$, write $\\mu_A$ for its probability measure on the unit square. Define Kendall’s tau and Spearman’s rho by\n\n$$\n\\tau(A)=4\\int_{[0,1]^2} A(u,v)\\,d\\mu_A(u,v)-1,\n\\qquad\n\\rho(A)=12\\int_{[0,1]^2} uv\\,d\\mu_A(u,v)-3.\n$$\n\nThe conjecture asserts that every bivariate Archimedean copula $A$ satisfies\n\n$$\nL_{\\mathrm{ar}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)<-\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\nHere the lower bound is given by\n\n$$\nL_{\\mathrm{ar}}(t)=\n\\frac{7t-2t^3}{5}\\mathbf{1}_{[0,1]}(t)\n+\\frac{31t-11t^3}{20}\\mathbf{1}_{[-1,0)}(t).\n$$\n\nwhere $\\mathbf{1}_S$ denotes the indicator of $S$. The function $\\Phi$ on $[-1,1]$ is given by\n\n$$\n\\begin{aligned}\n\\Phi(-1)&=-1,\\\\\n\\Phi(x)&=\\Phi_n(x)\n\\quad\\text{if }n\\in\\mathbb Z,\\ n\\ge 2,\\quad\n\\frac{2-n}{n}\\le x\\le\\frac{2-(n-1)}{n-1},\\\\\n\\Phi_n(x)&=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3x}{n}\n-\\frac{n-2}{\\sqrt{2}\\,n^2\\sqrt{n-1}}(n-2+nx)^{3/2}.\n\\end{aligned}\n$$\n\nThe adjacent formulas agree at shared endpoints.",
+      "title": "Schreyer, Paulin and Trutschnig’s conjecture on rank correlation bounds for Archimedean copulas"
+    },
+    "zh": {
+      "contribution": "这个猜想为阿基米德类提出分段三次多项式下界，并询问 Spearman 秩相关系数是否严格低于全体二元 copula 的上边界。两项比较均使用同一个 copula 的两种秩相关系数。",
+      "credit": "Manuela Schreyer、Roland Paulin 和 Wolfgang Trutschnig 在二〇一七年四月的 arXiv 版本第十八页第六节提出猜想 C 三。三位作者在第五节证明了全体二元 copula 的取值区域，并在猜想后报告阿基米德类可由序列逼近上边界。",
+      "motivation": "原论文确定了全体二元 copula 的 Kendall 秩相关系数与 Spearman 秩相关系数的联合取值区域，随后追问将依赖结构限制在阿基米德类后，联合取值会受到怎样的约束。",
+      "statement": "给定二元 copula $A$，记 $\\mu_A$ 为它在单位正方形上的概率测度。Kendall 秩相关系数和 Spearman 秩相关系数定义如下。\n\n$$\n\\tau(A)=4\\int_{[0,1]^2} A(u,v)\\,d\\mu_A(u,v)-1,\n\\qquad\n\\rho(A)=12\\int_{[0,1]^2} uv\\,d\\mu_A(u,v)-3.\n$$\n\n原作者猜想，每个二元阿基米德 copula $A$ 都满足以下不等式。\n\n$$\nL_{\\mathrm{ar}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)<-\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\n其中下界函数定义如下。\n\n$$\nL_{\\mathrm{ar}}(t)=\n\\frac{7t-2t^3}{5}\\mathbf{1}_{[0,1]}(t)\n+\\frac{31t-11t^3}{20}\\mathbf{1}_{[-1,0)}(t).\n$$\n\n$\\mathbf{1}_S$ 表示集合 $S$ 的示性函数。定义在 $[-1,1]$ 上的函数 $\\Phi$ 如下。\n\n$$\n\\begin{aligned}\n\\Phi(-1)&=-1,\\\\\n\\Phi(x)&=\\Phi_n(x)\n\\quad\\text{if }n\\in\\mathbb Z,\\ n\\ge 2,\\quad\n\\frac{2-n}{n}\\le x\\le\\frac{2-(n-1)}{n-1},\\\\\n\\Phi_n(x)&=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3x}{n}\n-\\frac{n-2}{\\sqrt{2}\\,n^2\\sqrt{n-1}}(n-2+nx)^{3/2}.\n\\end{aligned}\n$$\n\n相邻两段在公共端点处的取值一致。",
+      "title": "Schreyer、Paulin 与 Trutschnig 的阿基米德 copula 秩相关界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190202-0A60-ArchimedeanCopulaRankCorrelationBounds",
+  "review_scope": {
+    "boundary_cases": "Zero is assigned to the nonnegative cubic branch. The boundary function uses its explicit value at negative one. Other adjacent branches have a common value at their shared endpoint. The generator may become zero at a finite argument.",
+    "correspondence": {
+      "conclusion": "The lower bound is the sum of the stated cubic pieces on their indicated intervals. The upper bound is the negative of the paper’s boundary function at the negative of Kendall’s tau, with a strict comparison.",
+      "correspondence": "The marginal equalities give full mass to the unit square and identify its distribution function with the Lean closed lower-rectangle formula there. The selected natural branch index for the boundary lies in the interval specified in the paper.",
+      "definitions": "Equations one and two define the rank correlations using the copula law. Section Two specifies its associated measure. Equations eighteen and nineteen give the piecewise function for the reflected upper boundary.",
+      "hypotheses": "The real plane measure is a probability law with two uniform marginals. The Archimedean restriction uses one continuous, convex, nonincreasing inverse generator satisfying the normalization, limiting value and addition identity on nonnegative real arguments.",
+      "reviewer": "site-review-x9oPOkMWi8-hp_XpE-LGBnMfnxIwMhxzgMXiOvsNrUk",
+      "scope": "The target registers the entire original conjecture, including both bounds and the original comparison signs. The universal region theorem and the approximation reported after C three concern related claims.",
+      "source_statement": "Conjecture C three on printed page eighteen quantifies over bivariate Archimedean copulas and asserts both a weak lower inequality and a strict upper inequality, using the two rank correlations of the same copula."
+    },
+    "dependencies": "The target imports Mathlib for measures, pushforwards, integration, convexity, limits and real powers. All copula-specific expressions appear explicitly in the target.",
+    "domains": "The law lives on the real plane with mass supported on the unit square. The generator is restricted to the nonnegative reals and takes values in the unit interval there. Kendall’s tau and the reflected boundary argument both lie in the closed unit range from negative one to one.",
+    "nonvacuity": "The independence copula with its exponential inverse generator satisfies the measure and generator assumptions. The formulation also includes singular laws with uniform marginals.",
+    "preparer": "site-publication-2d4631653417d6703f3456691e5401658e06777d",
+    "reviewer": "site-review-x9oPOkMWi8-hp_XpE-LGBnMfnxIwMhxzgMXiOvsNrUk",
+    "source_sha256": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b",
+    "target_digest": "e8344113317697ad37340a5f579a38b2dbce8de050280cd8f302554c458800e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuela Schreyer",
+      "Roland Paulin",
+      "Wolfgang Trutschnig"
+    ],
+    "locator": "Section Six, printed page eighteen, conjecture C three.",
+    "path": "README.md",
+    "prior_credit": "The cited authors proposed both inequalities and proved the exact region for the full class of bivariate copulas in the same paper.",
+    "revision": "2d4631653417d6703f3456691e5401658e06777d",
+    "sha256": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b"
+  },
+  "source_digest": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b",
+  "sources": {
+    "README.md": {
+      "sha256": "2935675cdab496d7b9f912d228f8d66098ccda1355f9d2f43654e9d9d9f04e5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let uniform : MeasureTheory.Measure ℝ :=\n    (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Icc 0 1)\n  let cdf (μ : MeasureTheory.Measure (ℝ × ℝ)) (u v : ℝ) : ℝ :=\n    (μ (Set.prod (Set.Iic u) (Set.Iic v))).toReal\n  let lowerBound (t : ℝ) : ℝ :=\n    (@ite ℝ (t ∈ Set.Icc 0 1) (Classical.propDecidable _)\n      ((7 * t - 2 * t ^ 3) / 5) 0) +\n    (@ite ℝ (t ∈ Set.Ico (-1) 0) (Classical.propDecidable _)\n      ((31 * t - 11 * t ^ 3) / 20) 0)\n  let phi (x : ℝ) : ℝ :=\n    let n : ℝ := ((max 2 (Nat.ceil (2 / (1 + x))) : ℕ) : ℝ)\n    @ite ℝ (x = -1) (Classical.propDecidable _) (-1)\n      (-1 - 4 / n ^ 2 + 3 / n + 3 * x / n -\n        (n - 2) * Real.rpow (n - 2 + n * x) (3 / 2) /\n          (Real.sqrt 2 * n ^ 2 * Real.sqrt (n - 1)))\n  ∀ μ : MeasureTheory.Measure (ℝ × ℝ),\n    MeasureTheory.IsProbabilityMeasure μ →\n    MeasureTheory.Measure.map Prod.fst μ = uniform →\n    MeasureTheory.Measure.map Prod.snd μ = uniform →\n    (∃ ψ : ℝ → ℝ,\n      ContinuousOn ψ (Set.Ici 0) ∧\n      ConvexOn ℝ (Set.Ici 0) ψ ∧\n      AntitoneOn ψ (Set.Ici 0) ∧\n      ψ 0 = 1 ∧\n      (∀ t ∈ Set.Ici 0, ψ t ∈ Set.Icc 0 1) ∧\n      Filter.Tendsto ψ Filter.atTop (nhds (0 : ℝ)) ∧\n      ∀ s ∈ Set.Ici 0, ∀ t ∈ Set.Ici 0,\n        cdf μ (ψ s) (ψ t) = ψ (s + t)) →\n    let τ : ℝ := 4 * MeasureTheory.integral μ (fun p => cdf μ p.1 p.2) - 1\n    let ρ : ℝ := 12 * MeasureTheory.integral μ (fun p => p.1 * p.2) - 3\n    lowerBound τ ≤ ρ ∧ ρ < -(phi (-τ))\n",
+    "state": "preparing",
+    "target_digest": "e8344113317697ad37340a5f579a38b2dbce8de050280cd8f302554c458800e1"
+  },
+  "target_id": "proposition"
+}
